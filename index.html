@@ -3,48 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CADASTRO DE PRODUTOS</title>
-</head>
-<body>
+    <title>Cadastro de Produtos</title>
+
     <script src="js/script.js" type="module" defer></script>
+</head>
+
+<body>
 
     <div id="geral">
 
-        <h3>Cadastro Produto</h3>
-        <div id="div-form-cadastro-produto">
-            <form id="cadastro">
-                 <label for="produto">Descrição do Produto</label> <br>
-    
-                  <input type="text" name="produto" id="produto">
+        <h2>Cadastro de Produtos</h2>
 
-                  <label for="valor">Valor unitário</label>
-                  <input type="number" name="valor" id="valor">
+        <form id="cadastro">
 
-                  <label for="quantidade.">Quantidade.</label>
-                  <input type="number" name="quantidade." id="quantidade.">
+            <label for="produto">Descrição do Produto</label><br>
+            <input type="text" id="produto" name="produto" required>
 
-                  <button type="submit" id="btn-add"> cadastrar</button>
+            <br><br>
 
-                </form>
+            <label for="valor">Valor Unitário</label><br>
+            <input type="number" id="valor" name="valor" required>
 
-        <hr> Tabela de taxas</hr>
+            <br><br>
 
-    <div id="div-regras">
-        <p>Até R$ 3000,00 Isento</p>
-        <p> Entre R$ 3000,00 até R$ 8.000,00 5%</p>
-        <p>Entre R$ 8.000,00 até R$ 12.000,00 10% </p>
-        <p> Entre R$ 12.000,00 até R$ 20.000,00 15%</p>
-        <p>Acima de R$ 20.000,00 20%</p>
+            <label for="quantidade">Quantidade</label><br>
+            <input type="number" id="quantidade" name="quantidade" required>
 
-        
+            <br><br>
 
-        </div>
+            <button type="submit">Cadastrar</button>
+            <button type="reset">Limpar</button>
 
-        <div id="cadastrar">
+        </form>
 
-        </div>
+        <hr>
+
+        <h3>Tabela de Taxas</h3>
+
+        <p>Até R$ 3.000,00 → Isento</p>
+        <p>De R$ 3.000,01 até R$ 8.000,00 → 5%</p>
+        <p>De R$ 8.000,01 até R$ 12.000,00 → 10%</p>
+        <p>De R$ 12.000,01 até R$ 20.000,00 → 15%</p>
+        <p>Acima de R$ 20.000,00 → 20%</p>
+
+        <hr>
+
+        <div id="cadastrar"></div>
+
     </div>
-    
-    
+
 </body>
 </html>

@@ -1,53 +1,57 @@
-//PEGANDO ELEMENTOS DOM
+import { calcValor } from './scripts_calculo.js'
+
+//PEGANDO ELEMENTOS
 const formCadastro = document.querySelector('#cadastro')
 const divLista = document.querySelector('#cadastrar')
 
-//CRIANDO ARRAY pessoas
+//ARRAY
 const cadastro = []
 
-///CAPTURAR O EVENTO submit DO FORMULÁRIO
+//EVENTO SUBMIT
 formCadastro.addEventListener('submit', (evt) => {
-    //INTERROMPER O EFEITO PADRÃO DE SUBMETER  OS DADOS DO FORMULÁRIO
+
     evt.preventDefault()
 
-    //CRIAR UM OBJETO FORMULÁRIO
-    const dadosFormCadastro = new FormData(formCadastro)
+    const dados = new FormData(formCadastro)
 
-    //CRIANDO OBJ LITERAL
-    const cadastro = {
-        nome: formCadastro.get('produto'),
-        idade: formCadastro.get('valor'),
-        renda: formCadastro.get('quantidade')
+    const novoCadastro = {
+        produto: dados.get('produto'),
+        valor: parseFloat(dados.get('valor')),
+        quantidade: parseInt(dados.get('quantidade'))
     }
-    //CHAMANDO A FUNÇÃO addCadastro E PASSANDO O OBJ LITERAL cadastro
-    addCadastro(cadastro)
+
+    addCadastro(novoCadastro)
+
+    formCadastro.reset()
+
 })
 
-//LIMPAR O FORMULÁRIO
-formCadastro.reset
+//ADICIONAR
+const addCadastro = (objCadastro) => {
 
-//CRIANDO A FUNÇÃO ADICIONAR PESSOAS
-const addPessoa = (objCadastro) => {
-    //ADICIONAR O OBJETO LITERAL NO ARRAY PESSOAS
     cadastro.push(objCadastro)
 
-    //APÓS ADICIONAR O OBJETO NO ARRAY CHAMA A FUNÇÃO listPessoas
-    listcadastro()
+    listarCadastro()
 
 }
 
-//FUNÇÃO PARA LISTAR PESSOAS DO ARRAY
-const listcadastro = () => {
+//LISTAR
+const listarCadastro = () => {
 
-    //LIMPANDO DIV LISTA
     divLista.innerHTML = ''
-    //PECORRER ARRAY pessoas COM O foreach
+
     cadastro.forEach((elem, i) => {
-        divLista .innerHTML += `${i} - ${elem.produto} 
-        - ${elem.valor}, ${parseFloat(elem.quantidade).toFixed('.',',')} - ${calcDesconto(elem)}<br>`
+
+        divLista.innerHTML += `
+        <p>
+        ${i + 1} -
+        Produto: ${elem.produto} |
+        Valor: R$ ${elem.valor.toFixed(2)} |
+        Quantidade: ${elem.quantidade} |
+        Desconto: R$ ${calcValor(elem)}
+        </p>
+        `
+
     })
+
 }
-
-
-
-
