@@ -1,57 +1,62 @@
-import { calcValor } from './scripts_calculo.js'
+// PEGANDO ELEMENTOS
+const formCadastro = document.querySelector('#cadastro');
+const divLista = document.querySelector('#cadastrar');
 
-//PEGANDO ELEMENTOS
-const formCadastro = document.querySelector('#cadastro')
-const divLista = document.querySelector('#cadastrar')
+// ARRAY
+const cadastro = [];
 
-//ARRAY
-const cadastro = []
+// FUNÇÃO DA TAXA
+const calcularTaxa = (total) => {
+    if (total <= 3000) return 0;
+    if (total <= 8000) return 0.05;
+    if (total <= 12000) return 0.10;
+    if (total <= 20000) return 0.15;
+    return 0.20;
+};
 
-//EVENTO SUBMIT
+// SUBMIT
 formCadastro.addEventListener('submit', (evt) => {
+    evt.preventDefault();
 
-    evt.preventDefault()
-
-    const dados = new FormData(formCadastro)
+    const dados = new FormData(formCadastro);
 
     const novoCadastro = {
         produto: dados.get('produto'),
-        valor: parseFloat(dados.get('valor')),
-        quantidade: parseInt(dados.get('quantidade'))
-    }
+        valor: Number(dados.get('valor')),
+        quantidade: Number.parseInt(dados.get('quantidade'))
+    };
 
-    addCadastro(novoCadastro)
+    cadastro.push(novoCadastro);
 
-    formCadastro.reset()
+    listarCadastro();
 
-})
+    formCadastro.reset();
+});
 
-//ADICIONAR
-const addCadastro = (objCadastro) => {
 
-    cadastro.push(objCadastro)
-
-    listarCadastro()
-
-}
-
-//LISTAR
+// LISTAR
 const listarCadastro = () => {
 
-    divLista.innerHTML = ''
+    divLista.innerHTML = '';
 
     cadastro.forEach((elem, i) => {
 
+        const total = elem.valor * elem.quantidade;
+        const taxa = calcularTaxa(total);
+        const imposto = total * taxa;
+        const totalFinal = total + imposto;
+
         divLista.innerHTML += `
-        <p>
-        ${i + 1} -
-        Produto: ${elem.produto} |
-        Valor: R$ ${elem.valor.toFixed(2)} |
-        Quantidade: ${elem.quantidade} |
-        Desconto: R$ ${calcValor(elem)}
-        </p>
-        `
-
-    })
-
-}
+            <p>
+                ${i + 1} -
+                Produto: ${elem.produto} |
+                Valor Unitário: R$ ${elem.valor.toFixed(2)} |
+                Quantidade: ${elem.quantidade} |
+                Subtotal: R$ ${total.toFixed(2)} |
+                Taxa: ${(taxa * 100).toFixed(0)}% |
+                Imposto: R$ ${imposto.toFixed(2)} |
+                Total Final: R$ ${totalFinal.toFixed(2)}
+            </p>
+        `;
+    });
+};
