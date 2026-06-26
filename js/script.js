@@ -46,6 +46,8 @@ const listarCadastro = () => {
         const imposto = total * taxa;
         const totalFinal = total + imposto;
 
+        const taxaTexto = taxa === 0 ? "Isento" : `${(taxa * 100).toFixed(0)}%`;
+
         divLista.innerHTML += `
             <p>
                 ${i + 1} -
@@ -53,8 +55,8 @@ const listarCadastro = () => {
                 Valor Unitário: R$ ${elem.valor.toFixed(2)} |
                 Quantidade: ${elem.quantidade} |
                 Subtotal: R$ ${total.toFixed(2)} |
-                Taxa: ${(taxa * 100).toFixed(0)}% |
-                Imposto: R$ ${imposto.toFixed(2)} |
+                Taxa: ${taxaTexto} |
+                Valor adicional: R$ ${imposto.toFixed(2)} |
                 Total Final: R$ ${totalFinal.toFixed(2)}
             </p>
         `;
