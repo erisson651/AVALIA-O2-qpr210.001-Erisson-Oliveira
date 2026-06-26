@@ -2,7 +2,7 @@
 const formCadastro = document.querySelector('#cadastro');
 const divLista = document.querySelector('#cadastrar');
 
-// ARRAY
+//ADICIONAR ARRAY
 const cadastro = [];
 
 // FUNÇÃO DA TAXA
@@ -26,13 +26,15 @@ formCadastro.addEventListener('submit', (evt) => {
         quantidade: Number.parseInt(dados.get('quantidade'))
     };
 
+    // LIMPA OS DADOS ANTERIORES
+    cadastro.length = 0;
+
     cadastro.push(novoCadastro);
 
     listarCadastro();
 
     formCadastro.reset();
 });
-
 
 // LISTAR
 const listarCadastro = () => {
@@ -62,3 +64,4 @@ const listarCadastro = () => {
         `;
     });
 };
+
